@@ -2,22 +2,35 @@
 $servidor = "localhost";
 $usuario = "root";
 $contrasena = "";
-$basededatos = "guiacrud";
+$basededatos = "biblioBD6";
+
 $conexion = new mysqli($servidor, $usuario, $contrasena, $basededatos);
+
 if ($conexion->connect_error) {
-die("Conexión fallida: " . $conexion->connect_error);
+    die("Conexión fallida: " . $conexion->connect_error);
 }
-$id = $_POST['id'];
+
+$id = $_POST['CI'];
 $nombre = $_POST['nombre'];
-$precio = $_POST['precio'];
-$cantidad = $_POST['cantidad'];
-$sql = "UPDATE producto SET nombre='$nombre', precio='$precio', " .
-"cantidad='$cantidad' WHERE id=$id";
+$telefono = $_POST['telefono'];
+$grado = $_POST['grado'];
+$paralelo = $_POST['paralelo'];
+$nivel = $_POST['nivel'];
+
+$sql = "UPDATE lector SET 
+        nombre='$nombre',
+        telefono='$telefono',
+        grado='$grado',
+        paralelo='$paralelo',
+        nivel='$nivel'
+        WHERE CI='$id'";
+
 if ($conexion->query($sql) === TRUE) {
-echo "El producto se editó exitosamente :)";
+    echo "El lector se editó exitosamente :)";
 } else {
-echo "Error: " . $conexion->error;
+    echo "Error: " . $conexion->error;
 }
 $conexion->close();
 ?>
-<br><br><a href="productos.php">Volver a la lista</a>
+<br><br>
+<a href="lectores.php">Volver a la lista</a>
